@@ -4,20 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-A personal learning project for probability. The primary workflow is transcribing course videos (starting with Coursera's Introduction to Probability) into educational Jupyter notebooks. There is no application code, build system, or test suite — the deliverables are notebooks.
+A personal learning project for probability. The primary workflow is transcribing the videos of Coursera's probability and statistics course into educational Jupyter notebooks, one notebook per video. There is no application code, build system, or test suite — the deliverables are notebooks.
 
 ## Structure
 
-- `coursera/00_introduction_to_probability/` — notebooks for the Coursera course, one numbered directory per course/module.
+- `coursera/00_introduction_to_probability/` … `coursera/07_hypothesis_testing/` — the lesson notebooks, one numbered folder per lesson (the folder `02_discribing_distribution` keeps its misspelling: renaming it would break the links to it). Lesson folders are numbered from 00, while the notebooks' title cells count lessons from 1 ("the fifth video of Lesson 3" is in folder `02`).
+- `coursera/labs/` — the course's own labs and assignments, kept as delivered; they do not follow GUIDELINES.md.
+- `coursera/videos/` — the course videos, transcribed locally and never committed.
+- `FORMULAS.md` / `PYTHON.md` — the course-wide formula reference and its implementation companion, linking to the notebooks; `./build_pdfs.sh` rebuilds `FORMULAS.pdf`, `FORMULAS-notes.pdf` and `PYTHON.pdf` from them (needs pandoc and xelatex). Update them when a notebook adds or changes a formula.
 - `GUIDELINES.md` — the authoritative spec for how every notebook must be written. Read it before creating or editing a notebook.
-- `scripts/` — matplotlib generators for the images embedded in notebooks (`make_lesson00_concept_images.py`, `make_lesson01_concept_images.py`, `make_lesson02_concept_images.py`, `make_lesson03_solution_images.py`, `make_lesson04_concept_images.py`, `make_lesson05_concept_images.py`, `make_lesson06_concept_images.py`, `make_lesson07_concept_images.py`, `make_lesson_gaps_concept_images.py`), sharing one look via `viz_style.py`. Each script computes every number from the notebook's own data and writes into that lesson's `img/` folder. Run with the Anaconda Python, e.g. `/opt/anaconda3/bin/python scripts/make_lesson00_concept_images.py`.
+- `scripts/` — matplotlib generators for the images embedded in notebooks (`make_lesson00_concept_images.py`, `make_lesson01_concept_images.py`, `make_lesson02_concept_images.py`, `make_lesson03_concept_images.py`, `make_lesson03_solution_images.py`, `make_lesson04_concept_images.py`, `make_lesson05_concept_images.py`, `make_lesson06_concept_images.py`, `make_lesson07_concept_images.py`, `make_lesson_gaps_concept_images.py`), sharing one look via `viz_style.py`. Each script computes every number from the notebook's own data and writes into that lesson's `img/` folder (`make_lesson03_solution_images.py` draws illustrated exercise solutions rather than concept sheets). Run with the Anaconda Python, e.g. `/opt/anaconda3/bin/python scripts/make_lesson00_concept_images.py`.
 
 ## Concept sheets
 
-Most lesson notebooks embed a one-page concept sheet (`<lesson>/img/<name>.png`, 1600x1000) in a
+Every lesson notebook except the lesson overview embeds a one-page concept sheet (`<lesson>/img/<name>.png`, 1600x1000) in a
 "### The whole story on one page" markdown cell right before the Exercises (or before the Summary/Conclusion
 when there are none). The sheets come from the `scripts/make_lesson*_concept_images.py` generators above, which
-rebuild each notebook's data with the same seeds and assert their numbers against the notebook's outputs, so:
+rebuild each notebook's data with the same seeds and assert their numbers against the values the notebook prints, which
+are copied into the scripts as constants (committed notebooks carry no outputs), so:
 
 - if you change a notebook's data, parameters or the numbers/claims a sheet shows, rerun its script and fix any failing assert;
 - a new notebook gets a sheet too when it makes sense: add a sheet function to its lesson's script and the embed cell.

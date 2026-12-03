@@ -494,7 +494,7 @@ def sheet_09_uniform():
         "P(X ≤ 7 | X > 5) = 2/5 = 0.4.",
         "",
         "a + (b − a)·U turns Uniform(0, 1) into",
-        f"Uniform(a, b): 100,000 draws on (2, 8),",
+        "Uniform(a, b): 100,000 draws on (2, 8),",
         f"mean {transformed.mean():.3f} (target 5).",
     ], spacing=0.08)
     save(fig, name="09_uniform_distribution.png")

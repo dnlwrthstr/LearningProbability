@@ -8,12 +8,11 @@ Images are written to coursera/05_point_estimation/img/.
 Run from anywhere:  python scripts/make_lesson05_concept_images.py
 """
 from functools import partial
-from math import log, sqrt
+from math import log
 
 import numpy as np
-from matplotlib.ticker import FuncFormatter
 
-from viz_style import (REPO, SURFACE, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, SEQ,
+from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, SEQ,
                        new_figure, grid, bars, grouped_bars, panel)
 from viz_style import save as _save
 
@@ -313,7 +312,7 @@ def sheet_04_mle_regression():
     D = y[None, None, :] - (ms[..., None] * x[None, None, :] + bs[..., None])
     sse_grid = np.sum(D ** 2, axis=-1)
     ax = fig.add_subplot(gs[1, 0])
-    image = ax.contourf(ms, bs, np.log(sse_grid), levels=20, cmap=SEQ.reversed())
+    ax.contourf(ms, bs, np.log(sse_grid), levels=20, cmap=SEQ.reversed())
     best = np.unravel_index(np.argmin(sse_grid), sse_grid.shape)
     ax.plot(ms[best], bs[best], "*", color=ORANGE, markersize=18, label="min SSE = max likelihood")
     ax.plot(fit_m, fit_b, "o", color="white", markersize=6, markeredgecolor=INK, label=f"np.polyfit ({fit_m:.2f}, {fit_b:.2f})")
@@ -452,7 +451,6 @@ def sheet_05_regularization():
 def sheet_06_mle_to_map():
     scenarios = {"movies": (0.70, 0.300), "board games": (0.30, 0.200), "nap": (0.05, 0.400),
                  "popcorn contest": (0.99, 0.001)}
-    names = list(scenarios)
     lik = np.array([v[0] for v in scenarios.values()])
     prior = np.array([v[1] for v in scenarios.values()])
     joint = lik * prior

@@ -13,8 +13,8 @@ from math import ceil, erf, gamma, pi, sqrt
 import numpy as np
 import sympy as sp
 
-from viz_style import (REPO, SURFACE, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA,
-                       new_figure, grid, bars, grouped_bars, panel)
+from viz_style import (REPO, SURFACE, INK, INK2, BLUE, BLUE_LIGHT, ORANGE, AQUA,
+                       new_figure, grid, bars, panel)
 from viz_style import save as _save
 
 LESSON = REPO / "coursera" / "06_confidence_intervals"
@@ -243,7 +243,6 @@ def sheet_03_margin_of_error():
     gs = grid(fig, top=0.84, wspace=0.3)
 
     ax = fig.add_subplot(gs[0, 0])
-    z = np.linspace(-4, 4, 600)
     shaded_normal(ax, 0, 1, 1.96)
     for zc, label in [(-1.96, "z₀.₀₂₅ = −1.96"), (1.96, "z₀.₉₇₅ = +1.96")]:
         ax.axvline(zc, color=INK2, linestyle="--", linewidth=1.3)

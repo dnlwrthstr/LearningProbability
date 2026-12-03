@@ -945,7 +945,7 @@ def sheet_09_t_tests():
         "Always take |t| for the two-tailed p:",
         "t = −1.77 gives the same p as +1.77.",
         "",
-        f"Left still rejects at 0.05, no longer at 0.01.",
+        "Left still rejects at 0.05, no longer at 0.01.",
     ], spacing=0.088)
 
     ax = fig.add_subplot(gs[1, 0])
@@ -981,10 +981,10 @@ def sheet_09_t_tests():
         f"A tighter sample: s ≤ {s_star:.3f}, i.e. the",
         "z-world's σ = 3 sat right on the edge.",
         "",
-        f"More data: same x̄ and s at n = 30 gives",
+        "More data: same x̄ and s at n = 30 gives",
         f"t = {t30:.3f} on t₂₉, p = {p30:.4f}.",
         "",
-        f"Power against μ = 68.4 at n = 10:",
+        "Power against μ = 68.4 at n = 10:",
         f"z-test {power_z:.1%},  t-test {power_t:.1%}",
         f"→ honesty costs {power_z - power_t:.1%} of power.",
     ], spacing=0.085)

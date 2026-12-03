@@ -13,7 +13,7 @@ from math import comb, erf, sqrt
 import numpy as np
 from matplotlib.patches import Rectangle
 
-from viz_style import (REPO, SURFACE, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, SEQ,
+from viz_style import (REPO, INK, INK2, BLUE, BLUE_LIGHT, ORANGE, AQUA,
                        new_figure, grid, frac_label, heat, bars, panel)
 from viz_style import save as _save
 

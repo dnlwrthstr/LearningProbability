@@ -484,7 +484,7 @@ def fig_04_ex5():
         "Row sums and column sums of both",
         "tables are identical, by construction.",
         "",
-        f"Largest gap at (age, height) = (9, 49):",
+        "Largest gap at (age, height) = (9, 49):",
         f"product {product[i_max, j_max]:.2f}  vs  true {CHILDREN[i_max, j_max]:.2f}",
         "",
         "From the product table you would conclude",

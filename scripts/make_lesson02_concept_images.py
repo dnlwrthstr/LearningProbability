@@ -1258,7 +1258,6 @@ def sheet_14_kde():
     ax.grid(True)
     ax.set_title("Step 2: sum them; compare with a histogram")
 
-    s2 = NEWSPAPER.var()
     panel(fig.add_subplot(gs[0, 2]), "Why it is a genuine density", [
         r"$\hat f(x) = \frac{1}{n} \sum \varphi(x;\ x_i, \sigma)$",
         "",

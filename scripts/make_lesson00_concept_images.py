@@ -1233,7 +1233,7 @@ def sheet_10_bayes_disease_test():
         "",
         "posterior = prior × likelihood / evidence",
         "",
-        f"A positive test multiplies the prior",
+        "A positive test multiplies the prior",
         f"by about {update_factor:.0f}, but {update_factor:.0f} × 0.0001 is still",
         "only about 0.0098. A strong test",
         "cannot rescue a tiny prior.",

@@ -16,7 +16,7 @@ import numpy as np
 from matplotlib.patches import FancyBboxPatch
 
 from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA,
-                       new_figure, grid, bars, grouped_bars, panel)
+                       new_figure, grid, grouped_bars, panel)
 from viz_style import save as _save
 
 LESSON00 = REPO / "coursera" / "00_introduction_to_probability"
