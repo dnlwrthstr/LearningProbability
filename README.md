@@ -10,7 +10,7 @@ One notebook per video of Coursera's probability and statistics course, one numb
 | Folder | Lesson | Notebooks |
 |---|---|---|
 | [`00_introduction_to_probability`](./coursera/00_introduction_to_probability/) | Introduction to probability: events, complements, sums and products, conditional probability, Bayes' theorem, naive Bayes | 15 |
-| [`01_probability_distribution`](./coursera/01_probability_distribution/) | Random variables and distributions: PMF, binomial, Bernoulli, PDF, CDF, uniform, normal, chi-squared, sampling | 12 |
+| [`01_probability_distribution`](./coursera/01_probability_distribution/) | Random variables and distributions: PMF, binomial, Bernoulli ([how Bernoulli trials build the binomial](./coursera/01_probability_distribution/05_bernoulli_distribution.ipynb)), PDF, CDF, uniform, normal, chi-squared, sampling | 12 |
 | [`02_discribing_distribution`](./coursera/02_discribing_distribution/) | Describing distributions: mean, median, mode, variance, standard deviation, moments, skewness, kurtosis, quantiles, box/violin/QQ plots, kernel density estimation | 16 |
 | [`03_probability_distribution_with_multiple_variables`](./coursera/03_probability_distribution_with_multiple_variables/) | Several variables: joint, marginal and conditional distributions, covariance and the covariance matrix, correlation, the multivariate Gaussian | 10 |
 | [`04_sampling_and_point_estimation`](./coursera/04_sampling_and_point_estimation/) | Sampling: population and sample, sample mean, proportion and variance, the law of large numbers, the central limit theorem | 7 |
@@ -33,7 +33,7 @@ python scripts/make_lesson02_concept_images.py
 - `CLAUDE.md`: Working notes for Claude Code: conventions, the two Python environments, and how the generated images are kept in sync.
 - [`FORMULAS.md`](./FORMULAS.md): Course-wide formula and notation reference — every formula from the notebooks in one place, with critical-value tables, a "which test do I use" guide, and a scipy/numpy cookbook.
 - [`PYTHON.md`](./PYTHON.md): The implementation companion — how each formula is actually computed in the notebooks, using numpy/sympy/stdlib only (no scipy), plus the recurring simulation, enumeration and plotting idioms.
-- `FORMULAS.pdf` / `FORMULAS-notes.pdf` / `PYTHON.pdf`: Printable typeset versions of the two references — `FORMULAS.pdf` with even margins (15 pages), `FORMULAS-notes.pdf` with a 5 cm blank outer column for handwritten annotation on a tablet (16 pages), and `PYTHON.pdf` (14 pages). Rebuild all three after editing either Markdown file with `./build_pdfs.sh` (needs `pandoc` and a LaTeX install providing `xelatex`).
+- `FORMULAS.pdf` / `FORMULAS-notes.pdf` / `PYTHON.pdf`: Printable typeset versions of the two references — `FORMULAS.pdf` with even margins (15 pages), `FORMULAS-notes.pdf` with a 5 cm blank outer column for handwritten annotation on a tablet (16 pages), and `PYTHON.pdf` (15 pages). Rebuild all three after editing either Markdown file with `./build_pdfs.sh` (needs `pandoc` and a LaTeX install providing `xelatex`).
 
 ## Getting Started
 
