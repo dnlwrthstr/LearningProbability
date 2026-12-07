@@ -186,6 +186,7 @@ def sheet_05_bernoulli():
     def bernoulli_pmf(x, p):
         return p ** x * (1 - p) ** (1 - x)
 
+    # Section 4: ten Bernoulli(0.5) trials per run (the notebook's seed-42 generator)
     rng = np.random.default_rng(seed=42)
     trials = rng.random((100_000, 10)) < 0.5
     x = trials.sum(axis=1)
@@ -193,28 +194,52 @@ def sheet_05_bernoulli():
     sim = {k: (x == k).mean() for k in [0, 3, 5, 7, 10]}
     assert [f"{sim[k]:.4f}" for k in sim] == ["0.0010", "0.1168", "0.2473", "0.1175", "0.0009"]
 
-    fig = new_figure("The Bernoulli distribution: one success/failure trial",
-                     "X ~ Bernoulli(p): X = 1 (success) with probability p, X = 0 (failure) with 1 − p. "
-                     "Sum n of them and you get Binomial(n, p).")
+    # Section 4: n = 5, p = 0.3, two simulations from the notebook's seed-7 generator
+    n, p, n_runs = 5, 0.3, 100_000
+    rng_sum = np.random.default_rng(seed=7)
+    from_bernoullis = (rng_sum.random((n_runs, n)) < p).sum(axis=1)
+    direct = rng_sum.binomial(n, p, size=n_runs)
+    moments = [(s.mean(), s.var()) for s in (from_bernoullis, direct)]
+    assert [f"{m:.4f}/{v:.4f}" for m, v in moments] == ["1.5015/1.0457", "1.4986/1.0494"]
+    k5, pmf5 = binomial_pmf(n, p)
+    assert np.isclose(np.sum(k5 * pmf5), 1.5) and np.isclose(np.sum((k5 - 1.5) ** 2 * pmf5), 1.05)
+
+    # Section 2 / example 4: three heads in five fair tosses
+    p_three = comb(5, 3) * 0.5 ** 5
+    assert f"{p_three:.4f}" == "0.3125"
+
+    # Exercise 8: unequal risks keep the mean but shrink the variance
+    risks = [0.2, 0.5, 0.8]
+    pmf_unequal = np.zeros(4)
+    for outcome in product([0, 1], repeat=3):
+        pmf_unequal[sum(outcome)] += np.prod([bernoulli_pmf(o, r) for o, r in zip(outcome, risks)])
+    mean_unequal = np.sum(np.arange(4) * pmf_unequal)
+    var_unequal = np.sum((np.arange(4) - mean_unequal) ** 2 * pmf_unequal)
+    assert f"{mean_unequal:.2f}/{var_unequal:.2f}" == "1.50/0.57"
+
+    fig = new_figure("Bernoulli trials build the binomial",
+                     "X ~ Bernoulli(p) is one 0/1 trial. Add n independent ones with the same p: "
+                     "S = X1 + … + Xn ~ Binomial(n, p).")
     gs = grid(fig, top=0.84, wspace=0.3)
 
+    # ---- row 1: one trial, many trials, the PMF derivation
     trio = gs[0, 0].subgridspec(1, 3, wspace=0.18)
-    for i, (name, p) in enumerate([("coin", 0.5), ("die: a 1", 1 / 6), ("sick patient", 0.1)]):
+    for i, (name, q) in enumerate([("coin", 0.5), ("die: a 1", 1 / 6), ("sick patient", 0.1)]):
         ax = fig.add_subplot(trio[i])
-        ax.bar([0, 1], [bernoulli_pmf(0, p), bernoulli_pmf(1, p)], width=0.6, color=[BLUE_LIGHT, ORANGE],
+        ax.bar([0, 1], [bernoulli_pmf(0, q), bernoulli_pmf(1, q)], width=0.6, color=[BLUE_LIGHT, ORANGE],
                zorder=2)
         for v in (0, 1):
-            ax.text(v, bernoulli_pmf(v, p) + 0.02, f"{bernoulli_pmf(v, p):.2f}", ha="center", fontsize=10)
+            ax.text(v, bernoulli_pmf(v, q) + 0.02, f"{bernoulli_pmf(v, q):.2f}", ha="center", fontsize=10)
         ax.set_xticks([0, 1])
         ax.set_ylim(0, 1.05)
         ax.grid(axis="y", zorder=0)
-        ax.set_title(f"p = {frac_label(p)}", fontsize=11.5)
-        ax.set_xlabel(f"x: {name}", fontsize=10)
+        ax.set_title(f"p = {frac_label(q)}", fontsize=11.5)
+        ax.set_xlabel(f"{name}\nvar {q * (1 - q):.2f}", fontsize=10)
         if i == 0:
             ax.set_ylabel("p(x)")
         else:
             ax.set_yticklabels([])
-    fig.text(0.05 + (0.975 - 0.05) / 6 - 0.012, 0.88, "Same two bars, one parameter p",
+    fig.text(0.05 + (0.975 - 0.05) / 6 - 0.012, 0.88, "One trial: mean p, variance p(1 − p)",
              ha="center", fontsize=13, weight="bold")
 
     ax = fig.add_subplot(gs[0, 1])
@@ -234,57 +259,64 @@ def sheet_05_bernoulli():
     for spine in ax.spines.values():
         spine.set_visible(False)
     ax.set_xlabel("Bernoulli(0.5) trial")
-    ax.set_title("10 trials per run, summed: one binomial value")
+    ax.set_title("Many trials: each row sums to one value of S")
 
-    panel(fig.add_subplot(gs[0, 2]), "The Bernoulli PMF", [
-        r"$p(1) = p,\qquad p(0) = 1 - p$",
+    panel(fig.add_subplot(gs[0, 2]), "Multiply, then count", [
+        "One sequence, e.g. 1 1 0 1 0 (independent):",
+        r"$p \cdot p \cdot (1-p) \cdot p \cdot (1-p) = p^3 (1-p)^2$",
+        "Only the number of ones k matters.",
         "",
-        r"One line: $p(x) = p^x (1-p)^{1-x}$,  x ∈ {0, 1}",
+        r"$\binom{n}{k}$ sequences have k ones, so",
+        r"$P(S = k) = \binom{n}{k}\, p^k (1-p)^{n-k}$",
         "",
-        "Both PMF rules hold: p, 1 − p ≥ 0",
-        "and p + (1 − p) = 1.",
-        "",
-        "\"Success\" is just the thing being counted,",
-        "even a sick patient.",
-        "",
-        "Free throw, 78%: p(1) = 0.78, p(0) = 0.22.",
-    ], spacing=0.08)
+        r"Fair coin, 3 heads in 5: $10 \times \frac{1}{32}$" + f" = {p_three:.4f}",
+        "With n = 1: Bernoulli(p) = Binomial(1, p).",
+    ], fontsize=12, spacing=0.085)
 
-    stack = gs[1, 0].subgridspec(1, 4, wspace=0.18)
-    for i, n in enumerate([1, 2, 3, 10]):
-        k, pmf = binomial_pmf(n, 0.5)
-        ax = fig.add_subplot(stack[i])
-        ax.bar(k, pmf, width=0.7, color=ORANGE if n == 1 else BLUE, zorder=2)
-        ax.set_xticks(k if n <= 3 else [0, 5, 10])
-        ax.set_ylim(0, 0.6)
-        ax.grid(axis="y", zorder=0)
-        ax.set_title("n = 1: Bernoulli" if n == 1 else f"n = {n}", fontsize=11.5)
-        ax.set_xlabel("successes", fontsize=10)
-        if i == 0:
-            ax.set_ylabel("Binomial(n, 0.5)")
-        else:
-            ax.set_yticklabels([])
-    fig.text(0.05 + (0.975 - 0.05) / 6 - 0.012, 0.425, "Stack Bernoullis: Bernoulli(p) = Binomial(1, p)",
-             ha="center", fontsize=13, weight="bold")
+    # ---- row 2: variance, simulation, moments
+    ax = fig.add_subplot(gs[1, 0])
+    p_grid = np.linspace(0, 1, 201)
+    for n_curve, color in [(1, ORANGE), (5, BLUE), (10, AQUA)]:
+        label = "n = 1: Bernoulli p(1 − p)" if n_curve == 1 else f"n = {n_curve}"
+        ax.plot(p_grid, n_curve * p_grid * (1 - p_grid), color=color, linewidth=2.2, label=label, zorder=2)
+    ax.plot([0.3], [5 * 0.3 * 0.7], "o", color=BLUE, markersize=8, zorder=3)
+    ax.annotate("n = 5, p = 0.3: 1.05", (0.3, 1.05), xytext=(0.33, 0.48), fontsize=10, color=INK2,
+                arrowprops=dict(arrowstyle="->", color=MUTED))
+    ax.axvline(0.5, color=MUTED, linestyle=":", zorder=1)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 3.5)
+    ax.set_xlabel("success probability p")
+    ax.set_ylabel("Var(S) = np(1 − p)")
+    ax.grid(zorder=0)
+    ax.legend(loc="upper left", fontsize=9.5)
+    ax.set_title("Variances add: largest at p = 1/2, zero at 0 and 1")
 
     ax = fig.add_subplot(gs[1, 1])
-    ax.bar(range(11), exact, width=0.62, color=BLUE_LIGHT, zorder=2, label="Binomial(10, 0.5)")
+    ax.bar(range(11), exact, width=0.62, color=BLUE_LIGHT, zorder=2, label="Binomial(10, 0.5) formula")
     ax.plot(range(11), [(x == k).mean() for k in range(11)], "o", color=ORANGE, markersize=8, zorder=3,
             label="sum of 10 Bernoullis, 100,000 runs")
     ax.set_xticks(range(11))
     ax.set_ylim(0, 0.36)
-    ax.set_xlabel("x (successes in 10 trials)")
+    ax.set_xlabel("S (successes in 10 trials)")
     ax.set_ylabel("probability")
     ax.grid(axis="y", zorder=0)
     ax.legend(loc="upper left", fontsize=9.5)
     ax.set_title("Summed Bernoullis are binomial")
 
-    lines = ["`k    sum of Bernoullis   Binomial(10, 0.5)`"]
-    lines += [f"`{k:>2}        {sim[k]:.4f}             {exact[k]:.4f}`" for k in sim]
-    lines += ["", "Bernoulli is the atom of discrete probability.",
-              "40 emails, each spam with p = 0.2:",
-              "the spam count is Binomial(40, 0.2)."]
-    panel(fig.add_subplot(gs[1, 2]), "Simulation vs. formula", lines, spacing=0.08)
+    (m_sum, v_sum), (m_dir, v_dir) = moments
+    panel(fig.add_subplot(gs[1, 2]), "Moments add n times", [
+        "`                 mean   variance`",
+        "`Bernoulli(p)     p      p(1-p)`",
+        "`Binomial(n, p)   np     np(1-p)`",
+        "",
+        "n = 5, p = 0.3, 100,000 runs each:",
+        f"`formulas         {n * p:.4f} {n * p * (1 - p):.4f}`",
+        f"`sum of trials    {m_sum:.4f} {v_sum:.4f}`",
+        f"`numpy sampler    {m_dir:.4f} {v_dir:.4f}`",
+        "",
+        f"Unequal p's (0.2, 0.5, 0.8): mean {mean_unequal:.1f},",
+        f"variance {var_unequal:.2f}, not 0.75: not binomial.",
+    ], fontsize=12, spacing=0.078)
     save(fig, name="05_bernoulli_distribution.png")
 
 
