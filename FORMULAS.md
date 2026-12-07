@@ -193,6 +193,14 @@ Draw $U \sim \text{Uniform}(0,1)$, then $X = F^{-1}(U)$ has CDF $F$. Discrete ve
 | **Chi-squared** $\chi^2_k$ | $\dfrac{x^{k/2-1}e^{-x/2}}{2^{k/2}\Gamma(k/2)}$, $x>0$ | $k$ | $2k$ | sums of $k$ squared standard normals |
 | **Student's** $t_\nu$ | heavier-tailed bell, → normal as $\nu\to\infty$ | $0$ ($\nu>1$) | $\frac{\nu}{\nu-2}$ ($\nu>2$) | means when $\sigma$ is unknown |
 
+### Binomial, from Bernoulli trials
+
+$$S = X_1 + \cdots + X_n, \quad X_i \text{ independent Bernoulli}(p) \quad\Longrightarrow\quad S \sim \text{Binomial}(n, p)$$
+
+With one trial, $\text{Bernoulli}(p) = \text{Binomial}(1, p)$.
+
+Each sequence with $k$ ones has probability $p^k(1-p)^{n-k}$ (independent trials multiply), and $\binom{n}{k}$ sequences have $k$ ones. The moments are the Bernoulli ones added $n$ times: $E[S] = np$ (expectations always add), $\text{Var}(S) = np(1-p)$ (variances add because the trials are independent). Unequal $p_i$ or dependent trials break the binomial. → [03](./coursera/01_probability_distribution/03_binomial_distribution.ipynb), [05](./coursera/01_probability_distribution/05_bernoulli_distribution.ipynb)
+
 ### Uniform, in full
 
 $$f(x) = \begin{cases}\dfrac{1}{b-a} & a \le x \le b \\[2mm] 0 & \text{otherwise}\end{cases}
