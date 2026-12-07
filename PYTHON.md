@@ -266,6 +266,29 @@ xs = np.array(sorted(counts))
 probs = np.array([counts[x] for x in xs]) / 2**5     # matches binomial_pmf(5, 0.5)
 ```
 
+### Binomial as a sum of Bernoulli trials
+
+Build each sequence's probability from one Bernoulli PMF per trial, and add it to the bucket of its sum. $\binom{n}{k}$ never appears; it emerges as the number of sequences per bucket. For the moments, compare the formulas with rows of simulated trials.
+
+```python
+def sum_of_bernoullis_pmf(n, p):
+    pmf = np.zeros(n + 1)
+    for sequence in product([0, 1], repeat=n):
+        probability = 1.0
+        for x in sequence:
+            probability *= p**x * (1 - p)**(1 - x)   # independence: multiply
+        pmf[sum(sequence)] += probability            # same sum: add
+    return pmf
+
+np.allclose(sum_of_bernoullis_pmf(5, 0.3), binomial_pmf(5, 0.3)[1])   # True
+
+trials = rng.random((100_000, 5)) < 0.3      # each row: 5 Bernoulli(0.3) trials
+s = trials.sum(axis=1)                        # S for each row
+s.mean(), s.var()                             # ≈ np = 1.5, np(1-p) = 1.05
+```
+
+→ [05](./coursera/01_probability_distribution/05_bernoulli_distribution.ipynb)
+
 ### Checking the two PMF requirements
 
 ```python
